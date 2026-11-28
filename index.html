@@ -201,6 +201,25 @@
   .arenashot img { display: block; width: 100%; max-width: 400px; height: auto; -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); transition: transform .25s; }
   .featured.hexy:hover .arenashot img { transform: scale(1.03); }
   @media (max-width: 560px) { .featured.hexy { grid-template-columns: 1fr; } .arenashot { margin: -6px 0 -14px; } .arenashot img { max-width: 320px; } }
+  /* SuperNova: two coming-soon editions, in the app's amber and pink; text on top, a wide app screenshot under it. */
+  .products #agents { grid-column: 1 / -1; }
+  .products #agents .pair { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .products .featured.sn { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; background: radial-gradient(circle at 90% 0%, rgba(255,181,71,.2), transparent 50%), #14110c; }
+  .products .featured.sn.inf { background: radial-gradient(circle at 90% 0%, rgba(226,72,120,.24), transparent 50%), #150b11; }
+  .featured.sn:hover { border-color: var(--line); }
+  .featured.sn .icon { box-shadow: 0 10px 30px rgba(255,181,71,.18); }
+  .featured.sn .stores { color: #ffc66e; }
+  .featured.sn.inf .stores { color: #ff8fb0; }
+  .featured.sn .stores i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 8px; vertical-align: 1px; animation: snpulse 2s ease-in-out infinite; }
+  @keyframes snpulse { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .featured.sn .stores i { animation: none; } }
+  .featured.sn p { max-width: none; }
+  .featured.sn .more { color: #ffc66e; }
+  .featured.sn.inf .more { color: #ff8fb0; }
+  .products .featured.sn > .snshot { align-self: end; display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,.45); }
+  .snshot img { display: block; width: 100%; height: auto; transition: transform .25s; }
+  .snshot:hover img { transform: scale(1.02); }
+  @media (max-width: 1020px) { .products #agents .pair { grid-template-columns: 1fr; } }
   /* One anatomy for every product card: icon, name, platform line, text, chips on the left; the visual on the right; one footer row of actions. */
   .products .featured { align-items: start; grid-template-rows: 1fr auto; row-gap: 22px; }
   .products .featured > :nth-child(2) { align-self: center; }
@@ -249,6 +268,7 @@
 <nav>
   <a class="brand" href="./"><svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Rc 85"><defs><linearGradient id="rcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7dff"/><stop offset=".55" stop-color="#3aa0ff"/><stop offset="1" stop-color="#3fe0a0"/></linearGradient></defs><rect x="3.500" y="3.500" width="57" height="57" rx="13" fill="#111116" stroke="url(#rcg)" stroke-width="3.500"/><text x="11" y="21" font-family="Manrope, Inter, sans-serif" font-weight="800" font-size="13" fill="#3fe0a0">85</text><text x="33" y="50" font-family="Manrope, Inter, sans-serif" font-weight="800" font-size="31" letter-spacing="-1.500" text-anchor="middle" fill="#f2f2f5">Rc</text></svg>REVIEW COMFORT 85</a>
   <div class="navlinks">
+    <a href="#agents"><span class="en">AI agents</span><span class="bg">AI агенти</span></a>
     <a href="#webapps"><span class="en">Web apps</span><span class="bg">Уеб приложения</span></a>
     <a href="templates/"><span class="en">Templates</span><span class="bg">Шаблони</span></a>
     <a href="#apps"><span class="en">Apps</span><span class="bg">Приложения</span></a>
@@ -303,6 +323,55 @@
 </div>
 
 <div class="products">
+<section id="agents">
+  <p class="label"><span class="en">Our AI agents · coming soon</span><span class="bg">Нашите AI агенти · скоро</span></p>
+  <div class="pair">
+  <div class="featured sn">
+    <div>
+      <img class="icon" src="supernova/icon.svg" alt="SuperNova">
+      <h3>SuperNova for Business</h3>
+      <span class="stores"><i></i><span class="en">Coming soon · desktop app for small businesses</span><span class="bg">Скоро · програма за компютър за малкия бизнес</span></span>
+      <p><span class="en">A ready team of AI agents for salons, clinics, hotels, restaurants, shops and offices. They answer emails and clients, take bookings and run the daily routine, on your own computer. Nothing goes out until you approve it.</span><span class="bg">Готов екип от AI агенти за салони, клиники, хотели, ресторанти, магазини и офиси. Отговарят на имейли и клиенти, записват часове и вършат ежедневната работа, на твоя компютър. Нищо не излиза без твоето одобрение.</span></p>
+      <div class="chips">
+        <span class="en">Runs on your computer</span><span class="bg">Работи на твоя компютър</span>
+        <span class="en">Your own AI</span><span class="bg">Твой AI</span>
+        <span class="en">You approve</span><span class="bg">Ти одобряваш</span>
+        <span class="en">Buy once</span><span class="bg">Купуваш веднъж</span>
+      </div>
+    </div>
+    <a class="snshot en" href="https://supernova-agents.com/business" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="supernova/business.webp" width="1200" height="759" alt="" loading="lazy"></a>
+    <a class="snshot bg" href="https://supernova-agents.com/bg/business" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="supernova/business.webp" width="1200" height="759" alt="" loading="lazy"></a>
+    <div class="card-actions">
+      <a class="btn primary en" href="https://supernova-agents.com/business" target="_blank" rel="noopener">See SuperNova for Business ↗</a>
+      <a class="btn primary bg" href="https://supernova-agents.com/bg/business" target="_blank" rel="noopener">Виж SuperNova for Business ↗</a>
+      <a class="more en" href="https://supernova-agents.com/" target="_blank" rel="noopener">supernova-agents.com →</a>
+      <a class="more bg" href="https://supernova-agents.com/bg/" target="_blank" rel="noopener">supernova-agents.com →</a>
+    </div>
+  </div>
+  <div class="featured sn inf">
+    <div>
+      <img class="icon" src="supernova/icon.svg" alt="SuperNova">
+      <h3>SuperNova Influencer Edition</h3>
+      <span class="stores"><i></i><span class="en">Coming soon · desktop app for creators</span><span class="bg">Скоро · програма за компютър за създатели на съдържание</span></span>
+      <p><span class="en">A team of AI agents for every platform: Instagram, TikTok, YouTube and Facebook. They cut and caption videos, plan the content board from idea to posted and draft replies to comments. Posting waits for your OK.</span><span class="bg">Екип от AI агенти за всяка платформа: Instagram, TikTok, YouTube и Facebook. Режат и надписват видеа, водят таблото със съдържание от идеята до публикуването и готвят отговори на коментари. Публикуването чака твоето ОК.</span></p>
+      <div class="chips">
+        <span class="en">A team per platform</span><span class="bg">Екип за всяка платформа</span>
+        <span class="en">Studio</span><span class="bg">Studio</span>
+        <span class="en">Content board</span><span class="bg">Табло със съдържание</span>
+        <span class="en">You approve</span><span class="bg">Ти одобряваш</span>
+      </div>
+    </div>
+    <a class="snshot en" href="https://supernova-agents.com/influencer" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="supernova/influencer.webp" width="1200" height="742" alt="" loading="lazy"></a>
+    <a class="snshot bg" href="https://supernova-agents.com/bg/influencer" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="supernova/influencer.webp" width="1200" height="742" alt="" loading="lazy"></a>
+    <div class="card-actions">
+      <a class="btn primary en" href="https://supernova-agents.com/influencer" target="_blank" rel="noopener">See the Influencer Edition ↗</a>
+      <a class="btn primary bg" href="https://supernova-agents.com/bg/influencer" target="_blank" rel="noopener">Виж Influencer Edition ↗</a>
+      <a class="more en" href="https://supernova-agents.com/" target="_blank" rel="noopener">supernova-agents.com →</a>
+      <a class="more bg" href="https://supernova-agents.com/bg/" target="_blank" rel="noopener">supernova-agents.com →</a>
+    </div>
+  </div>
+  </div>
+</section>
 <section id="apps">
   <p class="label"><span class="en">Our apps</span><span class="bg">Нашите приложения</span></p>
   <div class="pair">

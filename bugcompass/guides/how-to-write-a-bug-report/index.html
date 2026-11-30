@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to write a bug report developers can act on (with a template) | BugCompass</title>
+<meta name="description" content="A short bug report template with steps, expected vs actual result, environment and evidence, and why each part matters. Copy it into GitHub, Jira or Linear.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://reviewcomfort85.com/bugcompass/guides/how-to-write-a-bug-report/">
+<meta property="og:title" content="How to write a bug report developers can act on (with a template)">
+<meta property="og:description" content="A short bug report template with steps, expected vs actual result, environment and evidence, and why each part matters. Copy it into GitHub, Jira or Linear.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://reviewcomfort85.com/bugcompass/guides/how-to-write-a-bug-report/">
+<meta property="og:image" content="https://reviewcomfort85.com/bugcompass/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How to write a bug report developers can act on (with a template)","description":"A short bug report template with steps, expected vs actual result, environment and evidence, and why each part matters. Copy it into GitHub, Jira or Linear.","datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://reviewcomfort85.com/bugcompass/guides/how-to-write-a-bug-report/","author":{"@type":"Organization","name":"REVIEW COMFORT 85 LTD"},"publisher":{"@type":"Organization","name":"REVIEW COMFORT 85 LTD","url":"https://reviewcomfort85.com/"}}
+</script>
+<link rel="icon" href="/bugcompass/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/bugcompass/guides/guide.css">
+</head>
+<body data-page="guide-write">
+<div class="wrap">
+<nav><a class="brand" href="/bugcompass/">BUGCOMPASS</a><a href="/">reviewcomfort85.com</a></nav>
+<article class="art">
+<div class="crumbs"><a href="/bugcompass/">BugCompass</a> / Guides</div>
+<h1>How to write a bug report <em>developers can act on</em></h1>
+<p class="lede">A bug report is good when the developer can reproduce the problem in five minutes without asking you a single question. Most "cannot reproduce" tickets fail for the same few reasons. Here is a short template and the reasons behind each line.</p>
+
+<h2>The template</h2>
+<pre><code>Title: [Area] What breaks, in one line (e.g. "Checkout: Pay button does nothing after applying a coupon")
+
+Steps to reproduce:
+1. Open /cart with 2 items
+2. Apply coupon SAVE10
+3. Click "Pay"
+
+Expected: the payment form opens
+Actual: nothing happens, the button stays enabled
+
+Environment: Chrome 131, Windows 11, 1920x1080, logged in as a test user, staging
+Frequency: 5 of 5 tries
+Evidence: screenshot with the broken element marked, console error, failed request
+</code></pre>
+
+<h2>Why each line matters</h2>
+<ul>
+<li><b>A specific title.</b> "Checkout broken" gets triaged last. "Pay button does nothing after a coupon" can be found again, linked and searched for.</li>
+<li><b>Numbered steps, starting from a clean place.</b> Begin at a URL or a known state, not at "after I was on the page for a while". Every step is one action.</li>
+<li><b>Expected and actual, separately.</b> The developer may disagree about what is expected. Writing both shows exactly where you and the product part ways.</li>
+<li><b>Environment.</b> Browser and version, operating system, screen size, account type, and which build or URL. Many bugs only exist in one browser or one viewport.</li>
+<li><b>Frequency.</b> "Always", "5 of 5" or "about 1 in 10" tells the developer whether to hunt a logic error or a race condition.</li>
+<li><b>Evidence.</b> A screenshot with the problem marked, the console error text and the failed network request turn a guess into a lead. The next guide covers how to collect them: <a href="/bugcompass/guides/console-errors-network-requests-bug-report/">console errors and network requests</a>.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Several bugs in one ticket. Split them, so each can be fixed and closed on its own.</li>
+<li>A full-screen screenshot with no mark on the problem. Draw an arrow or a box.</li>
+<li>"It does not work" with no actual result. Say what you see instead.</li>
+<li>Pasting a long console log with the one useful line buried in the middle. Paste the error and the lines just before it.</li>
+<li>Leaving out the account or data used. A bug that only happens for an account with an empty profile is invisible on a seeded test account.</li>
+</ul>
+
+<h2>The part that takes the longest</h2>
+<p>Writing the steps is quick. Collecting the screenshot, the console output, the failing request and the environment by hand, every time, is what makes people skip them. That is the part an extension can do for you in one click and put into the same Markdown template, ready to paste into GitHub, Jira or Linear.</p>
+<p class="note">Tip for teams: agree on this template once and put it in your ticket system as the default description. Reports get shorter to read and faster to fix.</p>
+<div class="cta">
+<p><b>BugCompass</b> captures the screenshot, console errors, failed requests, steps and environment in one click, as Markdown. No account, nothing leaves your browser.</p>
+<div class="row">
+<a class="btn primary" href="https://chromewebstore.google.com/detail/bugcompass/fhjanmhlamdpbmdhnngjgnblphlccfag" target="_blank" rel="noopener">Add to Chrome - free</a>
+<a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/bugcompass/?utm_source=site&amp;utm_medium=guide&amp;utm_campaign=seo_guides" target="_blank" rel="noopener">Add to Firefox - free</a>
+<a class="btn buy" href="https://buy.reviewcomfort85.com/" target="_blank" rel="noopener">Get Pro - $19 once</a>
+</div>
+</div>
+<p class="more">More: <a href="/bugcompass/guides/console-errors-network-requests-bug-report/">Console errors and network requests</a> &middot; <a href="/bugcompass/guides/bug-report-tool-no-cloud-no-account/">Bug reports without the cloud</a></p>
+</article>
+</div>
+<script src="/bugcompass/attr.js"></script>
+<script src="/bugcompass/track.js"></script>
+<!-- Cloudflare Web Analytics (cookieless) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "da25f4eb77614a69bbba2c67183ef016"}'></script>
+</body>
+</html>

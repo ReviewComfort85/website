@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to attach console errors and failed network requests to a bug report | BugCompass</title>
+<meta name="description" content="Step by step: copy console errors and failing requests from Chrome or Firefox DevTools into a bug report, without leaking tokens, or capture it all in one click.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://reviewcomfort85.com/bugcompass/guides/console-errors-network-requests-bug-report/">
+<meta property="og:title" content="How to attach console errors and failed network requests to a bug report">
+<meta property="og:description" content="Step by step: copy console errors and failing requests from Chrome or Firefox DevTools into a bug report, without leaking tokens, or capture it all in one click.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://reviewcomfort85.com/bugcompass/guides/console-errors-network-requests-bug-report/">
+<meta property="og:image" content="https://reviewcomfort85.com/bugcompass/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How to attach console errors and failed network requests to a bug report","description":"Step by step: copy console errors and failing requests from Chrome or Firefox DevTools into a bug report, without leaking tokens, or capture it all in one click.","datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://reviewcomfort85.com/bugcompass/guides/console-errors-network-requests-bug-report/","author":{"@type":"Organization","name":"REVIEW COMFORT 85 LTD"},"publisher":{"@type":"Organization","name":"REVIEW COMFORT 85 LTD","url":"https://reviewcomfort85.com/"}}
+</script>
+<link rel="icon" href="/bugcompass/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/bugcompass/guides/guide.css">
+</head>
+<body data-page="guide-console">
+<div class="wrap">
+<nav><a class="brand" href="/bugcompass/">BUGCOMPASS</a><a href="/">reviewcomfort85.com</a></nav>
+<article class="art">
+<div class="crumbs"><a href="/bugcompass/">BugCompass</a> / Guides</div>
+<h1>Attach <em>console errors and failed requests</em> to a bug report</h1>
+<p class="lede">"It fails" is not enough. The console error and the failed request usually say exactly why. Here is how to collect both by hand in Chrome or Firefox, what to watch out for, and how to do it in one click.</p>
+
+<h2>Console errors</h2>
+<ol>
+<li>Open DevTools: <code>F12</code>, or <code>Ctrl+Shift+I</code> (<code>Cmd+Option+I</code> on a Mac), then the <b>Console</b> tab.</li>
+<li>Clear it, then repeat the steps that cause the bug, so the log holds only what matters.</li>
+<li>Copy the red error lines with their file and line number. In Chrome you can also right-click the log and choose <b>Save as...</b>.</li>
+<li>Paste the first error and the one or two lines before it. A stack trace is useful, a 500-line log is not.</li>
+</ol>
+
+<h2>Network requests</h2>
+<ol>
+<li>Open the <b>Network</b> tab <i>before</i> you reproduce the problem. Tick <b>Preserve log</b>, so a page reload does not wipe the list.</li>
+<li>Repeat the steps. Failed requests show in red, with a status such as 400, 401, 403, 404 or 500.</li>
+<li>Click the failing request. Note the <b>URL, method, status</b>, and the response body (often a JSON message that names the real cause).</li>
+<li>In recent Chrome versions you can type <code>status-code:500</code> in the filter box to find the failures faster.</li>
+</ol>
+
+<h2>Watch out: do not paste secrets</h2>
+<p>A HAR file (the "Save all as HAR with content" option) holds every request, including cookies, <code>Authorization</code> headers, tokens and form data. Posted to a public issue, or sent to a contractor, it can hand over a working session. Send only the one failing request, remove the <code>Authorization</code> and <code>Cookie</code> values, and prefer a test account. Recent Chrome versions also offer a sanitized HAR export.</p>
+
+<h2>What a developer needs, in order</h2>
+<ul>
+<li>The failing request: method, URL, status, and the response message.</li>
+<li>The first console error with its stack trace.</li>
+<li>The steps and the environment (browser, version, viewport).</li>
+<li>A screenshot with the broken part marked.</li>
+</ul>
+
+<h2>The same thing in one click</h2>
+<p>Doing this by hand takes a few minutes every time, so under time pressure it gets skipped. BugCompass keeps the console errors and the network requests (failed ones listed first) from the moment you open the page, adds the steps you took and your environment, and gives you everything as Markdown with an annotated screenshot. It runs locally in the browser; there is no account and no server in the middle.</p>
+<p class="note">Related: the <a href="/bugcompass/guides/how-to-write-a-bug-report/">bug report template</a> that this evidence goes into.</p>
+<div class="cta">
+<p><b>BugCompass</b> captures the screenshot, console errors, failed requests, steps and environment in one click, as Markdown. No account, nothing leaves your browser.</p>
+<div class="row">
+<a class="btn primary" href="https://chromewebstore.google.com/detail/bugcompass/fhjanmhlamdpbmdhnngjgnblphlccfag" target="_blank" rel="noopener">Add to Chrome - free</a>
+<a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/bugcompass/?utm_source=site&amp;utm_medium=guide&amp;utm_campaign=seo_guides" target="_blank" rel="noopener">Add to Firefox - free</a>
+<a class="btn buy" href="https://buy.reviewcomfort85.com/" target="_blank" rel="noopener">Get Pro - $19 once</a>
+</div>
+</div>
+<p class="more">More: <a href="/bugcompass/guides/how-to-write-a-bug-report/">How to write a bug report</a> &middot; <a href="/bugcompass/guides/bug-report-tool-no-cloud-no-account/">Bug reports without the cloud</a></p>
+</article>
+</div>
+<script src="/bugcompass/attr.js"></script>
+<script src="/bugcompass/track.js"></script>
+<!-- Cloudflare Web Analytics (cookieless) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "da25f4eb77614a69bbba2c67183ef016"}'></script>
+</body>
+</html>

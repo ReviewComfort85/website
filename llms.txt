@@ -78,6 +78,9 @@ Reports, screenshots and videos are stored locally in the browser. There are no 
 ### Pages
 
 - [BugCompass home page](https://reviewcomfort85.com/bugcompass/)
+- [How to write a bug report (template)](https://reviewcomfort85.com/bugcompass/guides/how-to-write-a-bug-report/)
+- [Attach console errors and failed network requests to a bug report](https://reviewcomfort85.com/bugcompass/guides/console-errors-network-requests-bug-report/)
+- [Bug reports without the cloud](https://reviewcomfort85.com/bugcompass/guides/bug-report-tool-no-cloud-no-account/)
 - [BugCompass privacy policy](https://reviewcomfort85.com/bugcompass/privacy.html)
 - [REVIEW COMFORT 85 home page](https://reviewcomfort85.com/)
 

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug reporting without the cloud: a browser extension with no account | BugCompass</title>
+<meta name="description" content="What a bug report can leak (screenshots, tokens, URLs), what to ask any bug reporting tool, and how a local-only extension with no account keeps captures in your browser.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://reviewcomfort85.com/bugcompass/guides/bug-report-tool-no-cloud-no-account/">
+<meta property="og:title" content="Bug reporting without the cloud: a browser extension with no account">
+<meta property="og:description" content="What a bug report can leak (screenshots, tokens, URLs), what to ask any bug reporting tool, and how a local-only extension with no account keeps captures in your browser.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://reviewcomfort85.com/bugcompass/guides/bug-report-tool-no-cloud-no-account/">
+<meta property="og:image" content="https://reviewcomfort85.com/bugcompass/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Bug reporting without the cloud: a browser extension with no account","description":"What a bug report can leak (screenshots, tokens, URLs), what to ask any bug reporting tool, and how a local-only extension with no account keeps captures in your browser.","datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://reviewcomfort85.com/bugcompass/guides/bug-report-tool-no-cloud-no-account/","author":{"@type":"Organization","name":"REVIEW COMFORT 85 LTD"},"publisher":{"@type":"Organization","name":"REVIEW COMFORT 85 LTD","url":"https://reviewcomfort85.com/"}}
+</script>
+<link rel="icon" href="/bugcompass/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/bugcompass/guides/guide.css">
+</head>
+<body data-page="guide-local">
+<div class="wrap">
+<nav><a class="brand" href="/bugcompass/">BUGCOMPASS</a><a href="/">reviewcomfort85.com</a></nav>
+<article class="art">
+<div class="crumbs"><a href="/bugcompass/">BugCompass</a> / Guides</div>
+<h1>Bug reports <em>without the cloud</em>: no account, nothing uploaded</h1>
+<p class="lede">A bug report often contains more than the bug: page content, customer names, internal URLs and sometimes tokens. Many bug reporting tools upload all of it to their servers. If that is not acceptable for your project, here is what to check and what a local-only workflow looks like.</p>
+
+<h2>What a bug report can leak</h2>
+<ul>
+<li><b>Screenshots</b> with real customer data, emails, invoices or an internal admin panel in the background.</li>
+<li><b>Network logs</b> with cookies, <code>Authorization</code> headers, API keys in query strings and request bodies.</li>
+<li><b>Console logs</b> where applications print user objects, session ids or full API responses.</li>
+<li><b>URLs</b> of staging and internal tools that are not public.</li>
+</ul>
+
+<h2>Questions to ask about any bug reporting tool</h2>
+<ol>
+<li>Where is the capture stored: in my browser or on the vendor's servers?</li>
+<li>Do I need an account, and what is sent to the vendor at sign-up?</li>
+<li>Does the tool send usage analytics or telemetry from the extension?</li>
+<li>Can I see what is in a report before it leaves my machine?</li>
+<li>Does my company policy or a client contract allow the data to go to a third party?</li>
+</ol>
+
+<h2>The local-only workflow</h2>
+<p>With a local tool the capture stays in the browser. You review the screenshot and the logs, mark or remove what should not be shared, and only then paste the Markdown into your ticket. Nothing is uploaded before you decide. That fits work on client projects, internal tools, regulated data and any team where "which cloud has our screenshots?" is an awkward question.</p>
+
+<h2>How BugCompass works</h2>
+<ul>
+<li>No account, no sign-up and no cloud: everything it captures stays in your browser until you export or delete it.</li>
+<li>No analytics and no telemetry in the extension.</li>
+<li>One click captures an annotated screenshot, console errors, network requests (failed ones first), steps and environment, as Markdown for GitHub, Jira or Linear.</li>
+<li>Works in Chrome, Firefox, Edge, Brave, Vivaldi and Opera.</li>
+</ul>
+<p>Read the <a href="/bugcompass/privacy.html">privacy policy</a> for the full details.</p>
+<p class="note">Even with a local tool, check a screenshot and the log before posting them to a public tracker. Local means you decide, not that the content is safe by itself.</p>
+<div class="cta">
+<p><b>BugCompass</b> captures the screenshot, console errors, failed requests, steps and environment in one click, as Markdown. No account, nothing leaves your browser.</p>
+<div class="row">
+<a class="btn primary" href="https://chromewebstore.google.com/detail/bugcompass/fhjanmhlamdpbmdhnngjgnblphlccfag" target="_blank" rel="noopener">Add to Chrome - free</a>
+<a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/bugcompass/?utm_source=site&amp;utm_medium=guide&amp;utm_campaign=seo_guides" target="_blank" rel="noopener">Add to Firefox - free</a>
+<a class="btn buy" href="https://buy.reviewcomfort85.com/" target="_blank" rel="noopener">Get Pro - $19 once</a>
+</div>
+</div>
+<p class="more">More: <a href="/bugcompass/guides/how-to-write-a-bug-report/">How to write a bug report</a> &middot; <a href="/bugcompass/guides/console-errors-network-requests-bug-report/">Console errors and network requests</a></p>
+</article>
+</div>
+<script src="/bugcompass/attr.js"></script>
+<script src="/bugcompass/track.js"></script>
+<!-- Cloudflare Web Analytics (cookieless) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "da25f4eb77614a69bbba2c67183ef016"}'></script>
+</body>
+</html>

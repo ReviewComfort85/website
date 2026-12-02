@@ -257,6 +257,23 @@
     .duo .project { flex-direction: column; }
     .duo .project .shot { width: 100%; min-height: 150px; border-right: 0; border-bottom: 1px solid var(--line); }
   }
+  /* Developer tools: our Apify Actors. Same .featured card as the agents row (one column, visual under the text), in a cool blue; the visual is a sample run log. */
+  .products.devtools { padding: 6px 0 64px; }
+  .products #devtools { grid-column: 1 / -1; }
+  .products #devtools .pair { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .products .featured.apify { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; background: radial-gradient(circle at 90% 0%, rgba(58,160,255,.22), transparent 50%), #0b0f16; }
+  .products .featured.apify.pdf { background: radial-gradient(circle at 90% 0%, rgba(143,125,255,.24), transparent 50%), #0e0c18; }
+  .featured.apify:hover { border-color: var(--line); }
+  .featured.apify p { max-width: none; }
+  .featured.apify .icon { display: block; background: #0a0a0e; border: 1px solid #1f3247; box-shadow: 0 10px 30px rgba(58,160,255,.18); color: #6cb8ff; padding: 12px; box-sizing: border-box; }
+  .featured.apify.pdf .icon { border-color: #2c2650; color: #b3a8ff; box-shadow: 0 10px 30px rgba(143,125,255,.2); }
+  .featured.apify .stores { color: #8cc8ff; }
+  .featured.apify.pdf .stores { color: #c3baff; }
+  .featured.apify .more { color: #8cc8ff; }
+  .featured.apify.pdf .more { color: #c3baff; }
+  .featured.apify .term { align-self: end; background: #07070a; border: 1px solid var(--line); border-radius: 14px; font-size: 11.5px; padding: 14px 18px; box-shadow: 0 20px 40px rgba(0,0,0,.45); overflow: hidden; }
+  .featured.apify .term div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 1020px) { .products #devtools .pair { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -533,6 +550,56 @@
   <h2 class="big"><span class="en">Questions, ideas or feedback?</span><span class="bg">Въпроси, идеи или мнение?</span></h2>
   <p><span class="en">We read every message.</span><span class="bg">Четем всяко писмо.</span></p>
   <a class="btn primary" href="mailto:info@reviewcomfort85.com">info@reviewcomfort85.com</a>
+</section>
+</div>
+
+<div class="products devtools">
+<section id="devtools">
+  <p class="label"><span class="en">Developer tools · on Apify</span><span class="bg">Инструменти за разработчици · в Apify</span></p>
+  <div class="pair">
+  <div class="featured apify">
+    <div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Image Downloader"><rect x="3" y="3" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="8" r="1.5"/><path d="M21 13l-4.5-4.5L8 17"/><path d="M12 19.5v2M9.5 20l2.5 2 2.5-2"/></svg>
+      <h3>Image Downloader</h3>
+      <span class="stores"><span class="en">Apify Actor · from $0.50 per 1,000 images</span><span class="bg">Apify Actor · от $0,50 за 1000 снимки</span></span>
+      <p><span class="en">Give it a list of image URLs and get the files back, resized and converted if you want, as one ZIP or straight into your S3 bucket.</span><span class="bg">Даваш списък с адреси на снимки и ги получаваш като файлове, преоразмерени и конвертирани по желание, в един ZIP или направо в твоя S3 bucket.</span></p>
+      <div class="chips">
+        <span class="en">Bulk URLs</span><span class="bg">Много адреси наведнъж</span>
+        <span class="en">Resize &amp; convert</span><span class="bg">Преоразмеряване и конвертиране</span>
+        <span class="en">ZIP or S3</span><span class="bg">ZIP или S3</span>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div><span class="p">→</span> 1,000 URLs · resize 1200px · webp</div>
+      <div><span class="ok">✓</span> 998 saved · 2 failed, not charged</div>
+      <div class="grade">images.zip ready</div>
+    </div>
+    <div class="card-actions">
+      <a class="btn primary" href="https://apify.com/reviewcomfort85/image-downloader" target="_blank" rel="noopener"><span class="en">Open on Apify</span><span class="bg">Отвори в Apify</span> ↗</a>
+    </div>
+  </div>
+  <div class="featured apify pdf">
+    <div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Website Screenshot &amp; HTML to PDF"><rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M2.5 8h19"/><circle cx="5.5" cy="6" r=".5" fill="currentColor"/><path d="M8 18v2.5h8V18"/><path d="M9 12.5h6M9 15h4"/></svg>
+      <h3>Website Screenshot &amp; HTML&nbsp;to&nbsp;PDF</h3>
+      <span class="stores"><span class="en">Apify Actor · $1.50 per 1,000 screenshots · $2.50 per 1,000 PDFs</span><span class="bg">Apify Actor · $1,50 за 1000 скрийншота · $2,50 за 1000 PDF</span></span>
+      <p><span class="en">Screenshots and PDFs of any web page, full page or viewport, in bulk. You pay only for pages that worked, never for a failure.</span><span class="bg">Скрийншоти и PDF от всяка уеб страница, цялата или видимата част, на много страници наведнъж. Плащаш само за успешните, никога за неуспех.</span></p>
+      <div class="chips">
+        <span class="en">PNG, JPEG &amp; PDF</span><span class="bg">PNG, JPEG и PDF</span>
+        <span class="en">Full page</span><span class="bg">Цяла страница</span>
+        <span class="en">No charge on failure</span><span class="bg">Без такса при неуспех</span>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div><span class="p">→</span> example.com · full page</div>
+      <div><span class="ok">✓</span> screenshot.png · page.pdf</div>
+      <div class="grade">2 results · 0 failed</div>
+    </div>
+    <div class="card-actions">
+      <a class="btn primary" href="https://apify.com/reviewcomfort85/screenshot-pdf" target="_blank" rel="noopener"><span class="en">Open on Apify</span><span class="bg">Отвори в Apify</span> ↗</a>
+    </div>
+  </div>
+  </div>
 </section>
 </div>
 

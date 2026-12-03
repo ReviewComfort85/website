@@ -273,6 +273,11 @@
   .featured.apify.pdf .more { color: #c3baff; }
   .featured.apify .term { align-self: end; background: #07070a; border: 1px solid var(--line); border-radius: 14px; font-size: 11.5px; padding: 14px 18px; box-shadow: 0 20px 40px rgba(0,0,0,.45); overflow: hidden; }
   .featured.apify .term div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .products .featured.apify.sheets { background: radial-gradient(circle at 90% 0%, rgba(52,199,123,.2), transparent 50%), #0a120e; }
+  .featured.apify.sheets .icon { border-color: #1f4231; color: #6fe0a4; box-shadow: 0 10px 30px rgba(52,199,123,.18); }
+  .featured.apify.sheets .stores, .featured.apify.sheets .more { color: #8ce8b6; }
+  .products #devtools .pair { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 1260px) { .products #devtools .pair { grid-template-columns: 1fr 1fr; } .products #devtools .pair > .sheets { grid-column: 1 / -1; } }
   @media (max-width: 1020px) { .products #devtools .pair { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -589,6 +594,27 @@
     </div>
     <div class="card-actions">
       <a class="btn primary" href="https://apify.com/reviewcomfort85/screenshot-pdf" target="_blank" rel="noopener"><span class="en">Open on Apify</span><span class="bg">Отвори в Apify</span> ↗</a>
+    </div>
+  </div>
+  <div class="featured apify sheets">
+    <div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Google Sheets Sync"><rect x="3" y="3" width="13" height="16" rx="2"/><path d="M3 8.5h13M3 13.5h13M8.5 3v16"/><path d="M19 9.5a3.5 3.5 0 0 1 0 6.5"/><path d="M17.5 17.5l1.5-1.5-1.5-1.5"/></svg>
+      <h3>Google Sheets Sync</h3>
+      <span class="stores"><span class="en">Apify Actor · $0.005 per sync · $0.01 per 1,000 rows</span><span class="bg">Apify Actor · $0,005 за синхронизация · $0,01 за 1000 реда</span></span>
+      <p><span class="en">Sync JSON or any Apify dataset with a Google Sheet, or read a sheet back as JSON. Signs in with your own service account.</span><span class="bg">Синхронизира JSON или Apify dataset с Google таблица или чете таблица обратно като JSON. Влиза с твой service account.</span></p>
+      <div class="chips">
+        <span class="en">Read · append · replace · upsert</span><span class="bg">Четене · добавяне · замяна · upsert</span>
+        <span class="en">Service account</span><span class="bg">Service account</span>
+        <span class="en">Dry run</span><span class="bg">Пробен режим</span>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div><span class="p">→</span> dataset · upsert by key "id"</div>
+      <div><span class="ok">✓</span> 120 updated · 35 added · 845 unchanged</div>
+      <div class="grade">sheet synced · unchanged rows free</div>
+    </div>
+    <div class="card-actions">
+      <a class="btn primary" href="https://apify.com/reviewcomfort85/sheets-sync" target="_blank" rel="noopener"><span class="en">Open on Apify</span><span class="bg">Отвори в Apify</span> ↗</a>
     </div>
   </div>
   </div>

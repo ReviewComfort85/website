@@ -348,6 +348,21 @@ Chrome 142 · Windows 11 · 1920×1080</pre>
   <details><summary><span class="en">Refunds?</span><span class="bg">Връщане на парите?</span></summary>
     <p class="en">30 days, no questions asked: email info@reviewcomfort85.com.</p>
     <p class="bg">30 дни, без въпроси: пиши на info@reviewcomfort85.com.</p></details>
+  <details id="faq-bodies"><summary><span class="en">Are request bodies saved?</span><span class="bg">Запазват ли се телата на заявките?</span></summary>
+    <p class="en">No. BugCompass never records request or response bodies. A report (and the Pro HAR) keeps only the method, URL, headers, status, size and timing of each request, so a token sent in a POST body is never captured.</p>
+    <p class="bg">Не. BugCompass никога не записва телата на заявките и отговорите. Репортът (и Pro HAR файлът) пази само метод, URL, хедъри, статус, размер и време на всяка заявка, така че токен, изпратен в тялото на POST, никога не се хваща.</p></details>
+  <details id="faq-masking"><summary><span class="en">What gets masked?</span><span class="bg">Какво се маскира?</span></summary>
+    <p class="en">Query-string values whose name looks sensitive (token, api key, secret, signature, session, auth, password and similar) are replaced with [masked]. Authorization, Cookie and Set-Cookie headers are masked. JWTs, Bearer tokens and common API key formats (sk_, ghp_, AKIA…) are masked wherever they appear in text, and password fields are never recorded. All of this happens before anything is saved. Pro lets you add your own regex rules. Setting "Hide all typed values" replaces everything you type in the reproduction steps.</p>
+    <p class="bg">Стойностите в query string с чувствително име (token, api key, secret, signature, session, auth, password и подобни) се заменят с [masked]. Хедърите Authorization, Cookie и Set-Cookie се маскират. JWT, Bearer токени и познати формати на API ключове (sk_, ghp_, AKIA…) се маскират навсякъде в текста, а паролите изобщо не се записват. Всичко това става, преди да се запише каквото и да е. Pro позволява собствени regex правила. Настройката „Hide all typed values“ заменя всичко, което си въвел, в стъпките за възпроизвеждане.</p></details>
+  <details id="faq-rewind"><summary><span class="en">Is Rewind stored on disk?</span><span class="bg">Rewind записва ли се на диска?</span></summary>
+    <p class="en">No. Rewind keeps only the last 1–2 minutes of video in memory, for one tab, and only after you start it yourself. Nothing is written to disk until you save a clip, and closing the Rewind window drops the buffer.</p>
+    <p class="bg">Не. Rewind пази само последните 1–2 минути видео в паметта, за един таб, и само след като го пуснеш ти. Нищо не се записва на диска, докато не запазиш клип, а затварянето на прозореца на Rewind изхвърля буфера.</p></details>
+  <details id="faq-limits"><summary><span class="en">What are the Free limits?</span><span class="bg">Какви са лимитите на Free?</span></summary>
+    <p class="en">There is no limit on the number of reports. Free keeps the last 10 reproduction steps in a report and shows your last 20 reports in the history; Pro keeps all steps and the full history. Console and network capture hold up to 500 entries each, on both plans.</p>
+    <p class="bg">Няма лимит на броя репорти. Free пази последните 10 стъпки за възпроизвеждане в репорт и показва последните 20 репорта в историята; Pro пази всички стъпки и цялата история. Конзолата и мрежата събират до 500 записа всяка, и в двата плана.</p></details>
+  <details id="faq-updates"><summary><span class="en">Does the Pro price include future major versions?</span><span class="bg">Включва ли цената на Pro бъдещите големи версии?</span></summary>
+    <p class="en">Yes. $14.99 is a one-time price with lifetime updates, including future major versions. No subscription and no upgrade fee.</p>
+    <p class="bg">Да. $14.99 е еднократна цена с обновления завинаги, включително бъдещи големи версии. Без абонамент и без такса за надграждане.</p></details>
   </div>
   </div>
 </section>

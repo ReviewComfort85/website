@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlipLeaf Pro — fast, searchable, protected PDF flipbooks for WordPress</title>
+<meta name="description" content="FlipLeaf Pro adds instant-opening catalogs, search, SEO text, copy protection, WooCommerce hotspots and privacy-first stats to the free FlipLeaf PDF flipbook plugin. From $35 a year. 30-day refund.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://reviewcomfort85.com/flipleaf-pro/">
+<meta name="theme-color" content="#F4EFE4">
+<meta property="og:title" content="FlipLeaf Pro — fast, searchable, protected PDF flipbooks for WordPress">
+<meta property="og:description" content="Instant-opening catalogs, search, SEO text, copy protection and privacy-first stats for the free FlipLeaf plugin. From $35 a year. 30-day refund.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://reviewcomfort85.com/flipleaf-pro/">
+<meta property="og:image" content="https://reviewcomfort85.com/flipleaf-pro/assets/reader-spread.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FlipLeaf Pro","applicationCategory":"BusinessApplication","operatingSystem":"WordPress","url":"https://reviewcomfort85.com/flipleaf-pro/","offers":[{"@type":"Offer","name":"1 site, yearly","price":"35","priceCurrency":"USD"},{"@type":"Offer","name":"5 sites, yearly","price":"89","priceCurrency":"USD"},{"@type":"Offer","name":"1 site, lifetime","price":"110","priceCurrency":"USD"}],"publisher":{"@type":"Organization","name":"REVIEW COMFORT 85 LTD","url":"https://reviewcomfort85.com/","email":"info@reviewcomfort85.com"}}
+</script>
+<style>
+@font-face{font-family:"Fraunces";src:url(assets/fonts/Fraunces-VF.ttf) format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(assets/fonts/Fraunces-Italic-VF.ttf) format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(assets/fonts/BricolageGrotesque-VF.ttf) format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"JBMono";src:url(assets/fonts/JetBrainsMono-VF.ttf) format("truetype");font-weight:100 800;font-display:swap}
+
+:root{
+  --paper:#F4EFE4;--paperDeep:#E8E0CF;--fold:#CFC6B4;
+  --ink:#1C1B19;--inkSoft:#4A4740;
+  --ribbon:#E0442A;--ribbonDeep:#B5321D;
+  --board:#1E4D47;--boardDeep:#14352F;--mist:#9DB8B1;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Bricolage",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JBMono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --measure:68ch;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* paper grain, ~9% */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .09 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--ribbonDeep)}
+:focus-visible{outline:2px solid var(--ribbon);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.label{font:500 .72rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--inkSoft)}
+.label--red{color:var(--ribbonDeep)}
+h1,h2,h3{font-family:var(--serif);font-variation-settings:"SOFT" 60,"WONK" 1,"opsz" 144;letter-spacing:-.02em;font-weight:560;margin:0}
+.wordmark{font-family:var(--serif);font-size:1.5rem;letter-spacing:-.02em;text-decoration:none;font-variation-settings:"opsz" 144}
+.wordmark b{font-weight:620;color:var(--ink)}
+.wordmark i{font-weight:480;font-variation-settings:"SOFT" 100,"opsz" 144;color:var(--board)}
+.wordmark sup{font:500 .62rem var(--mono);letter-spacing:.14em;color:var(--ribbonDeep);margin-left:.35em;vertical-align:super}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:9}
+
+/* ---------- top bar ---------- */
+.top{border-bottom:1px solid var(--fold)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.top nav{display:flex;gap:28px}
+.top nav a{font:500 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--inkSoft)}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:720px){.top nav a:not(.buy-link){display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(48px,8vw,104px) 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:end}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.6rem);line-height:.98;margin:18px 0 0}
+.hero h1 em{font-style:italic;font-weight:440;font-variation-settings:"SOFT" 100,"opsz" 144;color:var(--board)}
+.hero .lede{font-size:1.2rem;max-width:34ch;color:var(--inkSoft);margin:0 0 22px}
+.hero .note{font-size:.92rem;color:var(--inkSoft);margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:600 1rem/1 var(--sans);padding:15px 22px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;border-radius:2px;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:var(--board);border-color:var(--board);color:var(--paper);transform:translateY(-1px)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);border-color:var(--ink)}
+.btn .arr{font-family:var(--mono);font-weight:400}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;align-items:start}}
+
+/* the open book: screenshot of the real reader */
+.spread{margin:clamp(40px,6vw,72px) 0 0;position:relative}
+.spread figure{margin:0}
+.spread img{border:1px solid var(--fold)}
+.spread img{display:block;width:100%;height:auto}
+.spread figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 2px 0}
+.ribbon{position:absolute;top:-14px;right:clamp(28px,8vw,120px);width:30px;height:118px;background:var(--ribbon);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);box-shadow:none}
+@media (max-width:600px){.ribbon{height:80px;width:22px}}
+
+/* ---------- section scaffolding ---------- */
+section{padding:clamp(64px,9vw,120px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,64px);margin-bottom:clamp(32px,5vw,56px)}
+.sec-head h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.04}
+.sec-head p{margin:0;color:var(--inkSoft);max-width:52ch;align-self:end}
+@media (max-width:800px){.sec-head{grid-template-columns:1fr}}
+.rule{border:0;border-top:1px solid var(--fold);margin:0}
+
+/* ---------- contents (features) ---------- */
+.contents{list-style:none;margin:0;padding:0;counter-reset:ch}
+.contents li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,3vw,40px);padding:clamp(22px,3vw,34px) 0;border-top:1px solid var(--fold)}
+.contents li:last-child{border-bottom:1px solid var(--fold)}
+.contents .no{font:400 2.6rem/1 var(--serif);font-variation-settings:"opsz" 144;color:var(--fold);font-style:italic}
+.contents h3{font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.12}
+.contents h3 + .label{margin-top:10px;display:block}
+.contents p{margin:0;color:var(--inkSoft);max-width:var(--measure)}
+.contents p + p{margin-top:.7em}
+.contents .honest{font-size:.92rem;border-left:2px solid var(--fold);padding-left:12px;margin-top:12px}
+@media (max-width:800px){.contents li{grid-template-columns:48px minmax(0,1fr)}.contents li > div:last-child{grid-column:2}}
+
+/* ---------- board section: no lock-in ---------- */
+.board{background:var(--board);color:var(--paper)}
+.board .label{color:var(--mist)}
+.board h2{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1;max-width:16ch}
+.board h2 em{font-style:italic;font-weight:440;color:var(--mist);font-variation-settings:"SOFT" 100,"opsz" 144}
+.board-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end}
+.board p{color:#D9E3DF;max-width:46ch;margin:0}
+.board p + p{margin-top:1em}
+@media (max-width:800px){.board-grid{grid-template-columns:1fr}}
+
+/* ---------- pricing: three editions ---------- */
+.editions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--ink);background:var(--paper)}
+.ed{padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;position:relative}
+.ed + .ed{border-left:1px solid var(--fold)}
+.ed .label{display:block;margin-bottom:22px}
+.ed h3{font-size:1.65rem;line-height:1.1}
+.ed .who{color:var(--inkSoft);margin:8px 0 26px;min-height:3.2em}
+.price{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}
+.price .amt{font:500 clamp(3rem,5vw,4.2rem)/1 var(--serif);font-variation-settings:"opsz" 144;letter-spacing:-.03em}
+.price .amt sup{font-size:.42em;vertical-align:.95em;margin-right:2px}
+.price .per{font:500 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--inkSoft)}
+.ed .small{font-size:.9rem;color:var(--inkSoft);margin:0 0 24px;min-height:2.9em}
+.ed ul{list-style:none;padding:0;margin:0 0 30px;font-size:.96rem}
+.ed li{padding:7px 0 7px 22px;border-top:1px dashed var(--fold);position:relative}
+.ed li::before{content:"—";position:absolute;left:0;color:var(--inkSoft)}
+.ed .btn{margin-top:auto;justify-content:center;width:100%}
+.ed--mark{background:var(--paperDeep)}
+.ed--mark .tag{position:absolute;top:-1.5px;right:28px;background:var(--ribbon);color:#fff;font:600 .66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:10px 9px 22px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+@media (max-width:900px){.editions{grid-template-columns:1fr}.ed + .ed{border-left:0;border-top:1px solid var(--fold)}.ed .who{min-height:0}}
+.fine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:28px;font-size:.92rem;color:var(--inkSoft)}
+.fine strong{color:var(--ink);font-weight:600}
+@media (max-width:900px){.fine{grid-template-columns:1fr}}
+.status{margin-top:18px;font:500 .8rem var(--mono);color:var(--ribbonDeep);min-height:1.4em}
+
+/* ---------- free vs pro ---------- */
+.ledger{width:100%;border-collapse:collapse;font-size:.98rem}
+.ledger caption{text-align:left;padding-bottom:16px}
+.ledger th,.ledger td{padding:13px 10px;border-bottom:1px solid var(--fold);text-align:left;vertical-align:top}
+.ledger thead th{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--inkSoft);border-bottom:1.5px solid var(--ink)}
+.ledger td.c,.ledger th.c{text-align:center;width:110px;font-family:var(--mono)}
+.ledger .yes{color:var(--board);font-weight:700}
+.ledger .no{color:var(--fold)}
+.ledger tr.pro-only td:first-child{font-weight:500}
+@media (max-width:600px){.ledger td.c,.ledger th.c{width:64px}.ledger th,.ledger td{padding:11px 6px}}
+
+/* ---------- faq ---------- */
+.faq{max-width:860px}
+.faq details{border-top:1px solid var(--fold);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--fold)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font:500 1.22rem/1.3 var(--serif);font-variation-settings:"opsz" 72}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.2rem var(--mono);color:var(--inkSoft)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 20px;color:var(--inkSoft);max-width:var(--measure)}
+
+/* ---------- colophon / footer ---------- */
+footer{border-top:1.5px solid var(--ink);padding:40px 0 56px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+footer p{margin:0;font-size:.9rem;color:var(--inkSoft)}
+footer p + p{margin-top:6px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer nav a{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--inkSoft)}
+@media (max-width:700px){footer .wrap{grid-template-columns:1fr}}
+code{font-family:var(--mono);font-size:.88em;background:var(--paperDeep);padding:1px 5px;border-radius:2px}
+.studio{background:var(--ink);color:var(--paper);font:500 .7rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.studio .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px}
+.studio a{color:var(--paper);text-decoration:none;opacity:.8}
+.studio a:hover{opacity:1}
+.studio span{opacity:.55}
+@media (max-width:520px){.studio span{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="studio"><div class="wrap"><a href="../">← REVIEW COMFORT 85</a><span>An independent software studio</span></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="FlipLeaf Pro, top of page"><b>Flip</b><i>Leaf</i><sup>PRO</sup></a>
+    <nav aria-label="Page sections">
+      <a href="#contents">What Pro adds</a>
+      <a href="#compare">Free or Pro</a>
+      <a href="#faq">FAQ</a>
+      <a class="buy-link" href="#pricing">Prices</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="label label--red">Add-on for the free FlipLeaf plugin · WordPress</span>
+          <h1>The catalog opens <em>before</em> they scroll past it.</h1>
+        </div>
+        <div>
+          <p class="lede">FlipLeaf Pro turns your PDF into pages that load at once, can be searched, read by Google and kept to yourself.</p>
+          <div class="ctas">
+            <a class="btn" href="#pricing">See prices <span class="arr">→</span></a>
+            <a class="btn btn--ghost" href="https://wordpress.org/plugins/flipleaf-pdf-flipbook/">Free version</a>
+          </div>
+          <p class="note">From $35 a year · keeps working if you stop paying · 30-day refund</p>
+        </div>
+      </div>
+
+      <div class="spread">
+        <span class="ribbon" aria-hidden="true"></span>
+        <figure>
+          <img src="assets/reader-spread.png" width="1320" height="780" alt="The FlipLeaf reader showing a two-page spread of a coffee catalog, with page controls and a page counter reading 04–05 of 16.">
+          <figcaption>
+            <span class="label">The reader, as visitors see it</span>
+            <span class="label">Sample catalog · our own content</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENTS -->
+  <section id="contents">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Contents</span><h2>Seven things Pro adds.</h2></div>
+        <p>The free plugin is already a complete flipbook, with no watermark and no page limit. Pro is for shops and publishers who need a catalog to sell, to be found, or to stay theirs.</p>
+      </div>
+
+      <ol class="contents">
+        <li>
+          <span class="no" aria-hidden="true">i</span>
+          <div><h3>Catalogs that open instantly</h3><span class="label">Fast pages</span></div>
+          <div><p>Pro turns each page into a light image once, in your own browser, and stores it on your site. Visitors get those images instead of the PDF, so even a 140-page catalog opens without waiting for the file to download.</p></div>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">ii</span>
+          <div><h3>Readers can search, Google can read</h3><span class="label">Search · SEO</span></div>
+          <div><p>A search box finds words across the whole document and jumps to the page. The PDF's text is also placed on your page for search engines, with a shareable link to every page.</p></div>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">iii</span>
+          <div><h3>Keep the file to yourself</h3><span class="label">Protection</span></div>
+          <div>
+            <p>No download button, printing blocked, a watermark with the reader's email and the date, and the PDF delivered through a link that expires instead of its real address. Password or members-only access per flipbook.</p>
+            <p class="honest">Plainly: this makes copying harder. It is not DRM, and the original file in your Media Library still has its own address. The guide shows how to keep it private.</p>
+          </div>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">iv</span>
+          <div><h3>Built for selling</h3><span class="label">WooCommerce hotspots</span></div>
+          <div><p>Draw hotspots on catalog pages. Readers see the product's picture and price and add simple products to the WooCommerce cart without leaving the flipbook. Or point a hotspot at any link.</p></div>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">v</span>
+          <div><h3>A table of contents</h3><span class="label">Navigation</span></div>
+          <div><p>Readers jump straight to a chapter or product range instead of turning forty pages to find it.</p></div>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">vi</span>
+          <div><h3>Stats that respect your visitors</h3><span class="label">Privacy-first stats</span></div>
+          <div><p>Opens and page views per flipbook. Off until you turn them on, and by default they wait for the visitor's consent. No cookies, no IP addresses, stored in your own database. Google Analytics only if you switch it on.</p></div>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">vii</span>
+          <div><h3>Your logo and colors</h3><span class="label">Branding presets</span></div>
+          <div><p>Put your own mark and colors on the reader and save them as presets, so every flipbook on the site looks like yours.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- NO LOCK-IN -->
+  <section class="board" aria-labelledby="lockin">
+    <div class="wrap board-grid">
+      <div>
+        <span class="label">A promise, in writing</span>
+        <h2 id="lockin">Stop paying. <em>Keep everything.</em></h2>
+      </div>
+      <div>
+        <p>If a yearly license runs out, FlipLeaf Pro keeps working. Only updates and email support stop. Your flipbooks, hotspots, passwords and stats stay exactly as they are; nothing is locked or encrypted.</p>
+        <p>The renewal is shown before you pay, and you can turn it off at any time from your account.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Prices · USD</span><h2 id="pricing-h">Three editions. Every feature in each.</h2></div>
+        <p>The only difference is how many sites, and whether you pay once or yearly. Secure checkout by Freemius opens right here on the page.</p>
+      </div>
+
+      <div class="editions">
+        <article class="ed ed--mark" aria-labelledby="ed1">
+          <span class="tag" aria-hidden="true">Start here</span>
+          <span class="label">Edition I · yearly</span>
+          <h3 id="ed1">One site</h3>
+          <p class="who">A shop, a restaurant, a club or a magazine with one website.</p>
+          <div class="price"><span class="amt"><sup>$</sup>35</span><span class="per">/ year</span></div>
+          <p class="small">1 site · updates and email support for a year</p>
+          <ul><li>All Pro features</li><li>Keeps working after a year</li><li>Cancel renewal any time</li></ul>
+          <a class="btn js-buy" data-licenses="1" data-cycle="annual" href="https://checkout.freemius.com/plugin/49924/plan/88371/licenses/1/">Buy for 1 site <span class="arr">→</span></a>
+        </article>
+
+        <article class="ed" aria-labelledby="ed2">
+          <span class="label">Edition II · yearly</span>
+          <h3 id="ed2">Five sites</h3>
+          <p class="who">Agencies and freelancers who build sites for clients.</p>
+          <div class="price"><span class="amt"><sup>$</sup>89</span><span class="per">/ year</span></div>
+          <p class="small">5 sites · about $18 a site</p>
+          <ul><li>All Pro features</li><li>Move a license between sites</li><li>Keeps working after a year</li></ul>
+          <a class="btn btn--ghost js-buy" data-licenses="5" data-cycle="annual" href="https://checkout.freemius.com/plugin/49924/plan/88371/licenses/5/">Buy for 5 sites <span class="arr">→</span></a>
+        </article>
+
+        <article class="ed" aria-labelledby="ed3">
+          <span class="label">Edition III · once</span>
+          <h3 id="ed3">Lifetime</h3>
+          <p class="who">Pay once for one site and never think about renewals.</p>
+          <div class="price"><span class="amt"><sup>$</sup>110</span><span class="per">once</span></div>
+          <p class="small">1 site · updates and support with no end date</p>
+          <ul><li>All Pro features</li><li>No renewal, ever</li><li>Single payment</li></ul>
+          <a class="btn btn--ghost js-buy" data-licenses="1" data-cycle="lifetime" href="https://checkout.freemius.com/plugin/49924/plan/88371/licenses/1/">Buy lifetime <span class="arr">→</span></a>
+        </article>
+      </div>
+
+      <p class="status" role="status" aria-live="polite"></p>
+
+      <div class="fine">
+        <p><strong>30-day refund.</strong> Not the right fit? Ask for a full refund within 30 days of buying.</p>
+        <p><strong>Tax handled at checkout.</strong> Freemius is the seller of record and adds VAT or sales tax where it applies. Businesses can enter a VAT number.</p>
+        <p><strong>Needs the free plugin.</strong> Pro is an add-on: keep <a href="https://wordpress.org/plugins/flipleaf-pdf-flipbook/">FlipLeaf</a> installed and active next to it.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- FREE VS PRO -->
+  <section id="compare" aria-labelledby="compare-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Free or Pro</span><h2 id="compare-h">The free one is not a demo.</h2></div>
+        <p>No page limit, no watermark, no time limit, no ads in your dashboard. Start free; add Pro the day you need it.</p>
+      </div>
+      <table class="ledger">
+        <thead><tr><th scope="col">Feature</th><th scope="col" class="c">Free</th><th scope="col" class="c">Pro</th></tr></thead>
+        <tbody>
+          <tr><td>Flipbook from your Media Library</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Block, shortcode and saved flipbooks</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Single / two-page view, mobile swipe</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Zoom, full screen, page overview, optional download and print buttons</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Page quality for slow phones, PDF address check in the editor</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>No watermark, no page limit</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr class="pro-only"><td>Fast pages (pre-made page images)</td><td class="c no" aria-label="No">—</td><td class="c yes">✓</td></tr>
+          <tr class="pro-only"><td>Search in the document, table of contents</td><td class="c no" aria-label="No">—</td><td class="c yes">✓</td></tr>
+          <tr class="pro-only"><td>Text version and page links for search engines</td><td class="c no" aria-label="No">—</td><td class="c yes">✓</td></tr>
+          <tr class="pro-only"><td>Copy protection: hide download, block printing, watermark (not DRM)</td><td class="c no" aria-label="No">—</td><td class="c yes">✓</td></tr>
+          <tr class="pro-only"><td>Password or members-only access per flipbook</td><td class="c no" aria-label="No">—</td><td class="c yes">✓</td></tr>
+          <tr class="pro-only"><td>Product hotspots with add to cart (WooCommerce) or links</td><td class="c no" aria-label="No">—</td><td class="c yes">✓</td></tr>
+          <tr class="pro-only"><td>Stats: opens and page views (off until you turn them on)</td><td class="c no" aria-label="No">—</td><td class="c yes">✓</td></tr>
+          <tr class="pro-only"><td>Your logo and colors, presets</td><td class="c no" aria-label="No">—</td><td class="c yes">✓</td></tr>
+          <tr><td>Support</td><td class="c" style="font-family:var(--sans);font-size:.88rem">Forum, 48 h</td><td class="c" style="font-family:var(--sans);font-size:.88rem">Forum + email</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="label">Questions</span><h2 id="faq-h">Before you buy.</h2></div>
+        <p>Anything else: <a href="mailto:info@reviewcomfort85.com">info@reviewcomfort85.com</a>.</p>
+      </div>
+      <div class="faq">
+        <details><summary>Do I need the free plugin to use Pro?</summary>
+          <p>Yes. FlipLeaf Pro is an add-on: keep the free FlipLeaf plugin installed and active, then install Pro next to it. Pro does not run without it.</p></details>
+        <details><summary>Where do I set the Pro options?</summary>
+          <p>On each saved flipbook (<strong>Flipbooks</strong>, then the flipbook), placed on a page with <code>[flipleaf id="…"]</code> or with the FlipLeaf block, where you pick it under <strong>Saved flipbook</strong>. A block that only points to a PDF has no Pro protection. Branding presets and stats are under <strong>Flipbooks → Settings</strong> and <strong>Flipbooks → Stats</strong>.</p></details>
+        <details><summary>Does the password hide the PDF file itself?</summary>
+          <p>It hides the flipbook, and protected flipbooks load the PDF through a link that expires instead of its address. The original file in the Media Library still has a public address; the docs explain how to keep it private. This is not DRM.</p></details>
+        <details><summary>What happens when my yearly license ends?</summary>
+          <p>Pro keeps working. Only updates and email support stop. Nothing is locked or encrypted, and you can renew later if you want updates again.</p></details>
+        <details><summary>Will it slow my site down?</summary>
+          <p>Scripts load only on pages that have a flipbook, and the PDF opens only when the flipbook comes near the screen. With fast pages, visitors don't download the PDF at all.</p></details>
+        <details><summary>Do you collect data?</summary>
+          <p>No. Pro stats are off until you turn them on, store no IP addresses or cookies, and stay in your own database. They go to Google Analytics only if you turn that option on.</p></details>
+        <details><summary>Can I get my money back?</summary>
+          <p>Yes, a full refund within 30 days of buying. Write to <a href="mailto:info@reviewcomfort85.com">info@reviewcomfort85.com</a> or use the link in your purchase email.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="wordmark" href="#top"><b>Flip</b><i>Leaf</i></a>
+      <p style="margin-top:12px">Made by REVIEW COMFORT 85 LTD. Checkout, payments and invoices by Freemius.</p>
+      <p>PDF rendering by PDF.js (Mozilla, Apache 2.0). Fonts: Fraunces, Bricolage Grotesque, JetBrains Mono (SIL OFL 1.1).</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://wordpress.org/plugins/flipleaf-pdf-flipbook/">Free plugin</a>
+      <a href="https://wordpress.org/support/plugin/flipleaf-pdf-flipbook/">Forum</a>
+      <a href="mailto:info@reviewcomfort85.com">Email</a>
+      <a href="https://reviewcomfort85.com/">Company</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Freemius Checkout (overlay). Public IDs only; the secret key never goes on this page. -->
+<script src="https://checkout.freemius.com/js/v1/" defer></script>
+<script>
+(function () {
+  var FS_CONFIG = {
+    product_id: '49924',
+    plan_id: '88371',
+    public_key: 'pk_93f895ab93f0dbce7449d5e032224'
+  };
+  var statusEl = document.querySelector('.status');
+  var handler = null;
+
+  function getHandler() {
+    if (handler) return handler;
+    if (!window.FS || !window.FS.Checkout) return null;
+    handler = new window.FS.Checkout(FS_CONFIG);
+    return handler;
+  }
+
+  document.querySelectorAll('.js-buy').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      var h = getHandler();
+      if (!h) return; // script blocked or not loaded: the link opens Freemius' hosted checkout instead
+      e.preventDefault();
+      h.open({
+        licenses: parseInt(btn.dataset.licenses, 10) || 1,
+        billing_cycle: btn.dataset.cycle || 'annual',
+        purchaseCompleted: function () {
+          if (statusEl) statusEl.textContent = 'Thank you. Your license key and download link are on their way to your email.';
+        },
+        success: function () {
+          if (statusEl) statusEl.textContent = 'Thank you. Check your email for the license key and the Pro zip.';
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

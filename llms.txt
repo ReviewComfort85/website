@@ -67,7 +67,7 @@ Reports, screenshots and videos are stored locally in the browser. There are no 
 ### Free and Pro
 
 - Free: no limit on the number of reports; screenshot, console, network, environment and Markdown/Jira export; last 10 reproduction steps; history of the last 20 reports
-- Pro: $19 one-time payment (lifetime license and updates, 3 devices, no account, 30-day refund). Adds full-page screenshots, video with sound (MP4 or WebM), Rewind (saves the last 1-2 minutes), HAR export and ZIP bundle, custom regex masking rules, issue templates, all reproduction steps, unlimited history and AI summary (your own Anthropic or OpenAI key, a local Ollama model, or no key at all)
+- Pro: $14.99 one-time payment (lifetime license and updates, 3 devices, no account, 30-day refund). Adds full-page screenshots, video with sound (MP4 or WebM), Rewind (saves the last 1-2 minutes), HAR export and ZIP bundle, custom regex masking rules, issue templates, all reproduction steps, unlimited history and AI summary (your own Anthropic or OpenAI key, a local Ollama model, or no key at all)
 - Buy Pro: https://buy.reviewcomfort85.com/ (payment and receipt are handled by Gumroad)
 
 ### Install
